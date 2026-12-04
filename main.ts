@@ -11,7 +11,7 @@ const STEP_MS = 15 * 60_000;
 const SCALE = 10n ** 12n;
 const FEE_NUM = 9970n;
 const FEE_DEN = 10000n;
-const BUY_PCT = 60;
+const BUY_PCT = 40;
 const MAX_POSITIONS = 3;
 
 interface Pending {
