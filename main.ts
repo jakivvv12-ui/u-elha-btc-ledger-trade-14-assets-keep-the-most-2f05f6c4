@@ -140,7 +140,7 @@ function decide(line: string): object {
   const trend = ema(s.closes.slice(-48), 24);
 
   if (s.qty > 0n) {
-    const trailHit = s.entryPeak > 0n && cl * 1000n < s.entryPeak * 955n; // -3.5% from peak
+    const trailHit = s.entryPeak > 0n && cl * 1000n < s.entryPeak * 945n; // -3.5% from peak
     if (trailHit || ret6 < -0.008) {
       const e = holdings();
       const qty = ((e * 100n) / 100n) * SCALE / cl;
@@ -157,7 +157,7 @@ function decide(line: string): object {
     stepsSeen.size < 278 &&
     s.cooldown === 0 &&
     openPositions() < MAX_POSITIONS &&
-    ((ret6 > 0.008 && ret12 > 0.01 && cl > trend) || (mustTrade && cl > o));
+    ((ret6 > 0.008 && ret12 > 0.012 && cl > trend) || (mustTrade && cl > o));
   if (entryOk) {
     const e = holdings();
     const spend = (e * BigInt(BUY_PCT)) / 100n;
