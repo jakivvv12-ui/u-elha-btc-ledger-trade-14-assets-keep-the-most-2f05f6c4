@@ -11,7 +11,7 @@ const STEP_MS = 15 * 60_000;
 const SCALE = 10n ** 12n;
 const FEE_NUM = 9970n;
 const FEE_DEN = 10000n;
-const BUY_PCT = 40;
+const BUY_PCT = 50;
 const MAX_POSITIONS = 3;
 
 interface Pending {
@@ -88,7 +88,7 @@ function applyFill(s: AssetState, t: number, open: bigint): void {
     s.qty -= qty;
     if (s.qty === 0n) {
       s.entryPeak = 0n;
-      s.cooldown = 12;
+      s.cooldown = 16;
     }
     trades += 1;
   }
@@ -140,8 +140,8 @@ function decide(line: string): object {
   const trend = ema(s.closes.slice(-48), 24);
 
   if (s.qty > 0n) {
-    const trailHit = s.entryPeak > 0n && cl * 1000n < s.entryPeak * 965n; // -3.5% from peak
-    if (trailHit || ret6 < -0.006) {
+    const trailHit = s.entryPeak > 0n && cl * 1000n < s.entryPeak * 970n; // -3.5% from peak
+    if (trailHit || ret6 < -0.004) {
       const e = holdings();
       const qty = ((e * 100n) / 100n) * SCALE / cl;
       s.pending = { side: 'sell', t: t as number, spend: 0n, qty: qty < s.qty ? qty : s.qty };
@@ -157,7 +157,7 @@ function decide(line: string): object {
     stepsSeen.size < 278 &&
     s.cooldown === 0 &&
     openPositions() < MAX_POSITIONS &&
-    ((ret6 > 0.008 && ret12 > 0.01 && cl > trend) || (mustTrade && cl > o));
+    ((ret6 > 0.006 && ret12 > 0.008 && cl > trend) || (mustTrade && cl > o));
   if (entryOk) {
     const e = holdings();
     const spend = (e * BigInt(BUY_PCT)) / 100n;
